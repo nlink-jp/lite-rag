@@ -34,7 +34,7 @@ type runResult struct {
 	passages  int
 	topScore  float32
 	meanScore float32
-	recall    bool  // expected file found in top passages?
+	recall    bool // expected file found in top passages?
 	latencyMs int64
 }
 

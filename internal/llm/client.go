@@ -90,7 +90,7 @@ func (c *Client) Embed(ctx context.Context, texts []string) ([][]float32, error)
 
 // Message is a single entry in a chat conversation.
 type Message struct {
-	Role    string `json:"role"`    // "system", "user", or "assistant"
+	Role    string `json:"role"` // "system", "user", or "assistant"
 	Content string `json:"content"`
 }
 

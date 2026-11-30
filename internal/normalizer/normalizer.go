@@ -11,13 +11,13 @@ import (
 )
 
 var (
-	reControlChars    = regexp.MustCompile(`[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]`)
+	reControlChars     = regexp.MustCompile(`[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]`)
 	reConsecutiveSpace = regexp.MustCompile(`[ \t]+`)
-	reMarkdownImage   = regexp.MustCompile(`!\[([^\]]*)\]\([^)]*\)`)
-	reMarkdownLink    = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
-	reHTMLTag         = regexp.MustCompile(`<[^>]+>`)
-	reCodeFence       = regexp.MustCompile("(?m)^```[^\n]*\n")
-	reInlineCode      = regexp.MustCompile("`([^`]+)`")
+	reMarkdownImage    = regexp.MustCompile(`!\[([^\]]*)\]\([^)]*\)`)
+	reMarkdownLink     = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
+	reHTMLTag          = regexp.MustCompile(`<[^>]+>`)
+	reCodeFence        = regexp.MustCompile("(?m)^```[^\n]*\n")
+	reInlineCode       = regexp.MustCompile("`([^`]+)`")
 )
 
 // Normalize applies NFKC normalization, whitespace cleanup, and control-character

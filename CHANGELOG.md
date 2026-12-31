@@ -16,6 +16,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   archive that does.
 - Linux archives record `root:root` as the owner of every file. They named the
   account that built them.
+- The Linux builds in a container use Go 1.27.5, as the macOS build does.
+  Go 1.27.4 there carried GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in its standard library.
 
 ## [0.5.2] - 2026-11-24
 

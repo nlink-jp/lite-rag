@@ -43,7 +43,7 @@ CONTAINER  := $(shell command -v podman 2>/dev/null || command -v docker 2>/dev/
 # GOTOOLCHAIN=local, so it must be at least the go line of go.mod, and it is
 # what the Linux binaries ship — a tag alone moves, so it is pinned by digest
 # (the multi-arch index). Move it together with go.mod.
-GO_IMAGE   := golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d
+GO_IMAGE   := golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
 
 # govulncheck for the scan that runs inside the build container. Named by
 # version: `go install` checks the module against the checksum database, so one

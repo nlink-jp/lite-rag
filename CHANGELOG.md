@@ -9,6 +9,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-31
+
 ### Fixed
 
 - Release archives no longer contain the absolute paths of the machine that built

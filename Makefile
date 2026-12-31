@@ -75,7 +75,7 @@ all: build
 ## build: compile the binary for the current platform
 build:
 	@mkdir -p dist
-	go build $(LDFLAGS) -o dist/$(BINARY) $(CMD)
+	go build -trimpath $(LDFLAGS) -o dist/$(BINARY) $(CMD)
 	@scripts/codesign-darwin.sh dist/$(BINARY) "$(CODESIGN_IDENTITY)"
 
 ## test: run all tests
@@ -131,7 +131,7 @@ cross-build-darwin:
 	@mkdir -p dist
 	@echo "Building darwin/arm64 (native)..."
 	GOOS=darwin GOARCH=arm64 CGO_ENABLED=1 \
-		go build $(LDFLAGS) -o dist/$(BINARY)-darwin-arm64 $(CMD)
+		go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-darwin-arm64 $(CMD)
 	@scripts/codesign-darwin.sh dist/$(BINARY)-darwin-arm64 "$(CODESIGN_IDENTITY)" "$(BINARY)"
 
 ## cross-build-linux: compile linux/amd64 and linux/arm64 inside a container
@@ -190,19 +190,19 @@ cross-build-linux-native:
 	@if [ "$$(uname -m)" = "aarch64" ]; then \
 		GOOS=linux GOARCH=amd64 CGO_ENABLED=1 \
 			CC=x86_64-linux-gnu-gcc CXX=x86_64-linux-gnu-g++ \
-			go build $(LDFLAGS) -o dist/$(BINARY)-linux-amd64 $(CMD); \
+			go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-linux-amd64 $(CMD); \
 	else \
 		GOOS=linux GOARCH=amd64 CGO_ENABLED=1 \
-			go build $(LDFLAGS) -o dist/$(BINARY)-linux-amd64 $(CMD); \
+			go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-linux-amd64 $(CMD); \
 	fi
 	@echo "Building linux/arm64..."
 	@if [ "$$(uname -m)" = "x86_64" ]; then \
 		GOOS=linux GOARCH=arm64 CGO_ENABLED=1 \
 			CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ \
-			go build $(LDFLAGS) -o dist/$(BINARY)-linux-arm64 $(CMD); \
+			go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-linux-arm64 $(CMD); \
 	else \
 		GOOS=linux GOARCH=arm64 CGO_ENABLED=1 \
-			go build $(LDFLAGS) -o dist/$(BINARY)-linux-arm64 $(CMD); \
+			go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-linux-arm64 $(CMD); \
 	fi
 
 # ── Distribution packages ─────────────────────────────────────────────────
@@ -280,6 +280,7 @@ verify-release:
 		if [ "$$got" != "$$want" ]; then \
 			echo "verify-release: FAIL — $$f holds $$got; expected $$want"; exit 1; fi; \
 	done
+	@scripts/verify-build-paths.py "$(DIST_DIR)" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version, clean linux archives)"
 
 ## dist-linux: package linux/amd64 and linux/arm64 archives (requires container or Linux host)

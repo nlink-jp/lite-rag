@@ -18,6 +18,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   account that built them.
 - The Linux builds in a container use Go 1.27.5, as the macOS build does.
   Go 1.27.4 there carried GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in its standard library.
+- The macOS binary is rebuilt with Go 1.27.5 too: the published one was built
+  with Go 1.27.4, whose standard library has GO-2026-7037, GO-2026-7038,
+  GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 
 ## [0.5.2] - 2026-11-24
 

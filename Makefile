@@ -291,7 +291,7 @@ dist-linux: vuln cross-build-linux
 		rm -rf $(DIST_DIR)/_pkg && mkdir -p $(DIST_DIR)/_pkg; \
 		cp dist/$(BINARY)-linux-$$arch $(DIST_DIR)/_pkg/$(BINARY); \
 		cp config.example.toml README.md LICENSE $(DIST_DIR)/_pkg/; \
-		( cd $(DIST_DIR)/_pkg && COPYFILE_DISABLE=1 tar --no-xattrs -czf "../$(BINARY)-$(VERSION)-linux-$$arch.tar.gz" * ); \
+		( cd $(DIST_DIR)/_pkg && COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname root -czf "../$(BINARY)-$(VERSION)-linux-$$arch.tar.gz" * ); \
 		rm -rf $(DIST_DIR)/_pkg; \
 	done
 
